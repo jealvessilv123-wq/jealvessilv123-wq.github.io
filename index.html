@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniversário | Jéssica Alves</title>
+
+<!-- Fonte elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #E9DFC8;
+    color: #0F2A47;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.countdown {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #0F2A47;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1c3f69;
+}
+
+footer {
+    margin-top: 50px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Jéssica Alves</h1>
+<div class="subtitle">
+27 de fevereiro • 19h30<br>
+Arena Mini Food – Salto
+</div>
+
+<div class="countdown" id="contador"></div>
+
+<div class="card">
+<h2>Confirme sua Presença</h2>
+<p>Será uma noite especial e sua presença é muito importante 🤍</p>
+<br>
+<button onclick="alert('Presença confirmada com sucesso! 💙')">
+Confirmar Presença
+</button>
+</div>
+
+<footer>
+Com carinho 💙
+</footer>
+
+</div>
+
+<!-- Música suave -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Contador -->
+<script>
+const dataEvento = new Date("Feb 27, 2026 19:30:00").getTime();
+
+const intervalo = setInterval(function() {
+
+  const agora = new Date().getTime();
+  const distancia = dataEvento - agora;
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+  document.getElementById("contador").innerHTML =
+  "Faltam " + dias + " dias, " + horas + "h " + minutos + "m " + segundos + "s 💙";
+
+  if (distancia < 0) {
+    clearInterval(intervalo);
+    document.getElementById("contador").innerHTML = "É HOJE! ✨";
+  }
+
+}, 1000);
+</script>
+
+</body>
+</html>
